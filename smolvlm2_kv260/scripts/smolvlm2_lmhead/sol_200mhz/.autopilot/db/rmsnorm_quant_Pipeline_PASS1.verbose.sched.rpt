@@ -1,0 +1,194 @@
+
+
+================================================================
+== Vitis HLS Report for 'rmsnorm_quant_Pipeline_PASS1'
+================================================================
+* Date:           Wed May 13 01:38:46 2026
+
+* Version:        2023.1 (Build 3854077 on May  4 2023)
+* Project:        smolvlm2_lmhead
+* Solution:       sol_200mhz
+* Product family: 
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  5.00 ns|  3.420 ns|     1.35 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |      964|      964|  4.820 us|  4.820 us|  964|  964|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+        |          |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        | Loop Name|   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+        |- PASS1   |      962|      962|         4|          1|          1|   960|  yes(flp)|
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 1
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 4
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 4
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 4, States = { 1 2 3 4 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 1.21>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%sq_sum = alloca i32 1"   --->   Operation 7 'alloca' 'sq_sum' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%c = alloca i32 1"   --->   Operation 8 'alloca' 'c' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %s_lm_raw, void @empty_4077, i32 0, i32 0, void @empty_4057, i32 0, i32 0, void @empty_4057, void @empty_4057, void @empty_4057, i32 0, i32 0, i32 0, i32 0, void @empty_4057, void @empty_4057, i32 4294967295, i32 0"   --->   Operation 9 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.42ns)   --->   "%store_ln0 = store i10 0, i10 %c"   --->   Operation 10 'store' 'store_ln0' <Predicate = true> <Delay = 0.42>
+ST_1 : Operation 11 [1/1] (0.42ns)   --->   "%store_ln0 = store i43 0, i43 %sq_sum"   --->   Operation 11 'store' 'store_ln0' <Predicate = true> <Delay = 0.42>
+ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.inc"   --->   Operation 12 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%c_3 = load i10 %c" [../src/w4a8_gemm.h:107]   --->   Operation 13 'load' 'c_3' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (0.78ns)   --->   "%icmp_ln107 = icmp_eq  i10 %c_3, i10 960" [../src/w4a8_gemm.h:107]   --->   Operation 14 'icmp' 'icmp_ln107' <Predicate = true> <Delay = 0.78> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.78> <FuncUnit> <Opcode : 'icmp'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 15 [1/1] (0.78ns)   --->   "%add_ln107 = add i10 %c_3, i10 1" [../src/w4a8_gemm.h:107]   --->   Operation 15 'add' 'add_ln107' <Predicate = true> <Delay = 0.78> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.78> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%br_ln107 = br i1 %icmp_ln107, void %for.inc.split, void %for.end.exitStub" [../src/w4a8_gemm.h:107]   --->   Operation 16 'br' 'br_ln107' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 17 [1/1] (0.00ns)   --->   "%trunc_ln107 = trunc i10 %c_3" [../src/w4a8_gemm.h:107]   --->   Operation 17 'trunc' 'trunc_ln107' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_1 : Operation 18 [1/1] (0.00ns)   --->   "%lshr_ln = partselect i7 @_ssdm_op_PartSelect.i7.i10.i32.i32, i10 %c_3, i32 3, i32 9" [../src/w4a8_gemm.h:106]   --->   Operation 18 'partselect' 'lshr_ln' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_1 : Operation 19 [1/1] (0.73ns)   --->   "%switch_ln110 = switch i3 %trunc_ln107, void %arrayidx.case.7, i3 0, void %arrayidx.case.0, i3 1, void %arrayidx.case.1, i3 2, void %arrayidx.case.2, i3 3, void %arrayidx.case.3, i3 4, void %arrayidx.case.4, i3 5, void %arrayidx.case.5, i3 6, void %arrayidx.case.6" [../src/w4a8_gemm.h:110]   --->   Operation 19 'switch' 'switch_ln110' <Predicate = (!icmp_ln107)> <Delay = 0.73>
+ST_1 : Operation 20 [1/1] (0.42ns)   --->   "%store_ln107 = store i10 %add_ln107, i10 %c" [../src/w4a8_gemm.h:107]   --->   Operation 20 'store' 'store_ln107' <Predicate = (!icmp_ln107)> <Delay = 0.42>
+
+State 2 <SV = 1> <Delay = 3.06>
+ST_2 : Operation 21 [1/1] (0.00ns)   --->   "%specpipeline_ln108 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_4057" [../src/w4a8_gemm.h:108]   --->   Operation 21 'specpipeline' 'specpipeline_ln108' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_2 : Operation 22 [1/1] (0.00ns)   --->   "%speclooptripcount_ln106 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 960, i64 960, i64 960" [../src/w4a8_gemm.h:106]   --->   Operation 22 'speclooptripcount' 'speclooptripcount_ln106' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_2 : Operation 23 [1/1] (0.00ns)   --->   "%specloopname_ln107 = specloopname void @_ssdm_op_SpecLoopName, void @empty_4082" [../src/w4a8_gemm.h:107]   --->   Operation 23 'specloopname' 'specloopname_ln107' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_2 : Operation 24 [1/1] (0.00ns)   --->   "%zext_ln106 = zext i7 %lshr_ln" [../src/w4a8_gemm.h:106]   --->   Operation 24 'zext' 'zext_ln106' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_2 : Operation 25 [1/1] (1.82ns)   --->   "%x = read i32 @_ssdm_op_Read.ap_fifo.volatile.i32P0A, i32 %s_lm_raw" [../src/w4a8_gemm.h:109]   --->   Operation 25 'read' 'x' <Predicate = (!icmp_ln107)> <Delay = 1.82> <CoreInst = "FIFO_SRL">   --->   Core 81 'FIFO_SRL' <Latency = 0> <II = 1> <Delay = 2.04> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 32> <Depth = 16> <FIFO>
+ST_2 : Operation 26 [1/1] (0.00ns)   --->   "%rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_7_addr = getelementptr i32 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_7, i64 0, i64 %zext_ln106" [../src/w4a8_gemm.h:110]   --->   Operation 26 'getelementptr' 'rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_7_addr' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_2 : Operation 27 [1/1] (0.00ns)   --->   "%rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_6_addr = getelementptr i32 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_6, i64 0, i64 %zext_ln106" [../src/w4a8_gemm.h:110]   --->   Operation 27 'getelementptr' 'rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_6_addr' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_2 : Operation 28 [1/1] (0.00ns)   --->   "%rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_5_addr = getelementptr i32 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_5, i64 0, i64 %zext_ln106" [../src/w4a8_gemm.h:110]   --->   Operation 28 'getelementptr' 'rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_5_addr' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_2 : Operation 29 [1/1] (0.00ns)   --->   "%rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_4_addr = getelementptr i32 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_4, i64 0, i64 %zext_ln106" [../src/w4a8_gemm.h:110]   --->   Operation 29 'getelementptr' 'rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_4_addr' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_2 : Operation 30 [1/1] (0.00ns)   --->   "%rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_3_addr = getelementptr i32 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_3, i64 0, i64 %zext_ln106" [../src/w4a8_gemm.h:110]   --->   Operation 30 'getelementptr' 'rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_3_addr' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_2 : Operation 31 [1/1] (0.00ns)   --->   "%rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_2_addr = getelementptr i32 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_2, i64 0, i64 %zext_ln106" [../src/w4a8_gemm.h:110]   --->   Operation 31 'getelementptr' 'rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_2_addr' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_2 : Operation 32 [1/1] (0.00ns)   --->   "%rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_1_addr = getelementptr i32 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_1, i64 0, i64 %zext_ln106" [../src/w4a8_gemm.h:110]   --->   Operation 32 'getelementptr' 'rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_1_addr' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_2 : Operation 33 [1/1] (0.00ns)   --->   "%rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_addr = getelementptr i32 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf, i64 0, i64 %zext_ln106" [../src/w4a8_gemm.h:110]   --->   Operation 33 'getelementptr' 'rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_addr' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_2 : Operation 34 [1/1] (1.23ns)   --->   "%store_ln110 = store i32 %x, i7 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_1_addr" [../src/w4a8_gemm.h:110]   --->   Operation 34 'store' 'store_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 6)> <Delay = 1.23> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.23> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 120> <RAM>
+ST_2 : Operation 35 [1/1] (0.00ns)   --->   "%br_ln110 = br void %arrayidx.exit" [../src/w4a8_gemm.h:110]   --->   Operation 35 'br' 'br_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 6)> <Delay = 0.00>
+ST_2 : Operation 36 [1/1] (1.23ns)   --->   "%store_ln110 = store i32 %x, i7 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_2_addr" [../src/w4a8_gemm.h:110]   --->   Operation 36 'store' 'store_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 5)> <Delay = 1.23> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.23> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 120> <RAM>
+ST_2 : Operation 37 [1/1] (0.00ns)   --->   "%br_ln110 = br void %arrayidx.exit" [../src/w4a8_gemm.h:110]   --->   Operation 37 'br' 'br_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 5)> <Delay = 0.00>
+ST_2 : Operation 38 [1/1] (1.23ns)   --->   "%store_ln110 = store i32 %x, i7 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_3_addr" [../src/w4a8_gemm.h:110]   --->   Operation 38 'store' 'store_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 4)> <Delay = 1.23> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.23> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 120> <RAM>
+ST_2 : Operation 39 [1/1] (0.00ns)   --->   "%br_ln110 = br void %arrayidx.exit" [../src/w4a8_gemm.h:110]   --->   Operation 39 'br' 'br_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 4)> <Delay = 0.00>
+ST_2 : Operation 40 [1/1] (1.23ns)   --->   "%store_ln110 = store i32 %x, i7 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_4_addr" [../src/w4a8_gemm.h:110]   --->   Operation 40 'store' 'store_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 3)> <Delay = 1.23> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.23> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 120> <RAM>
+ST_2 : Operation 41 [1/1] (0.00ns)   --->   "%br_ln110 = br void %arrayidx.exit" [../src/w4a8_gemm.h:110]   --->   Operation 41 'br' 'br_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 3)> <Delay = 0.00>
+ST_2 : Operation 42 [1/1] (1.23ns)   --->   "%store_ln110 = store i32 %x, i7 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_5_addr" [../src/w4a8_gemm.h:110]   --->   Operation 42 'store' 'store_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 2)> <Delay = 1.23> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.23> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 120> <RAM>
+ST_2 : Operation 43 [1/1] (0.00ns)   --->   "%br_ln110 = br void %arrayidx.exit" [../src/w4a8_gemm.h:110]   --->   Operation 43 'br' 'br_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 2)> <Delay = 0.00>
+ST_2 : Operation 44 [1/1] (1.23ns)   --->   "%store_ln110 = store i32 %x, i7 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_6_addr" [../src/w4a8_gemm.h:110]   --->   Operation 44 'store' 'store_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 1)> <Delay = 1.23> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.23> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 120> <RAM>
+ST_2 : Operation 45 [1/1] (0.00ns)   --->   "%br_ln110 = br void %arrayidx.exit" [../src/w4a8_gemm.h:110]   --->   Operation 45 'br' 'br_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 1)> <Delay = 0.00>
+ST_2 : Operation 46 [1/1] (1.23ns)   --->   "%store_ln110 = store i32 %x, i7 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_7_addr" [../src/w4a8_gemm.h:110]   --->   Operation 46 'store' 'store_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 0)> <Delay = 1.23> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.23> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 120> <RAM>
+ST_2 : Operation 47 [1/1] (0.00ns)   --->   "%br_ln110 = br void %arrayidx.exit" [../src/w4a8_gemm.h:110]   --->   Operation 47 'br' 'br_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 0)> <Delay = 0.00>
+ST_2 : Operation 48 [1/1] (1.23ns)   --->   "%store_ln110 = store i32 %x, i7 %rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_addr" [../src/w4a8_gemm.h:110]   --->   Operation 48 'store' 'store_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 7)> <Delay = 1.23> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.23> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 120> <RAM>
+ST_2 : Operation 49 [1/1] (0.00ns)   --->   "%br_ln110 = br void %arrayidx.exit" [../src/w4a8_gemm.h:110]   --->   Operation 49 'br' 'br_ln110' <Predicate = (!icmp_ln107 & trunc_ln107 == 7)> <Delay = 0.00>
+
+State 3 <SV = 2> <Delay = 3.42>
+ST_3 : Operation 50 [1/1] (0.00ns)   --->   "%sext_ln111 = sext i32 %x" [../src/w4a8_gemm.h:111]   --->   Operation 50 'sext' 'sext_ln111' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_3 : Operation 51 [1/1] (3.42ns)   --->   "%mul_ln111 = mul i43 %sext_ln111, i43 %sext_ln111" [../src/w4a8_gemm.h:111]   --->   Operation 51 'mul' 'mul_ln111' <Predicate = (!icmp_ln107)> <Delay = 3.42> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 3.42> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 4 <SV = 3> <Delay = 1.48>
+ST_4 : Operation 52 [1/1] (0.00ns)   --->   "%sq_sum_load = load i43 %sq_sum" [../src/w4a8_gemm.h:111]   --->   Operation 52 'load' 'sq_sum_load' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_4 : Operation 53 [1/1] (1.05ns)   --->   "%sq_sum_1 = add i43 %mul_ln111, i43 %sq_sum_load" [../src/w4a8_gemm.h:111]   --->   Operation 53 'add' 'sq_sum_1' <Predicate = (!icmp_ln107)> <Delay = 1.05> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.05> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 54 [1/1] (0.42ns)   --->   "%store_ln107 = store i43 %sq_sum_1, i43 %sq_sum" [../src/w4a8_gemm.h:107]   --->   Operation 54 'store' 'store_ln107' <Predicate = (!icmp_ln107)> <Delay = 0.42>
+ST_4 : Operation 55 [1/1] (0.00ns)   --->   "%br_ln107 = br void %for.inc" [../src/w4a8_gemm.h:107]   --->   Operation 55 'br' 'br_ln107' <Predicate = (!icmp_ln107)> <Delay = 0.00>
+ST_4 : Operation 56 [1/1] (0.00ns)   --->   "%sq_sum_load_1 = load i43 %sq_sum"   --->   Operation 56 'load' 'sq_sum_load_1' <Predicate = (icmp_ln107)> <Delay = 0.00>
+ST_4 : Operation 57 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i43P0A, i43 %sq_sum_out, i43 %sq_sum_load_1"   --->   Operation 57 'write' 'write_ln0' <Predicate = (icmp_ln107)> <Delay = 0.00>
+ST_4 : Operation 58 [1/1] (0.00ns)   --->   "%ret_ln0 = ret"   --->   Operation 58 'ret' 'ret_ln0' <Predicate = (icmp_ln107)> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 5.000ns, clock uncertainty: 1.350ns.
+
+ <State 1>: 1.214ns
+The critical path consists of the following:
+	'alloca' operation ('c') [12]  (0.000 ns)
+	'load' operation ('c', ../src/w4a8_gemm.h:107) on local variable 'c' [18]  (0.000 ns)
+	'add' operation ('add_ln107', ../src/w4a8_gemm.h:107) [20]  (0.787 ns)
+	'store' operation ('store_ln107', ../src/w4a8_gemm.h:107) of variable 'add_ln107', ../src/w4a8_gemm.h:107 on local variable 'c' [68]  (0.427 ns)
+
+ <State 2>: 3.062ns
+The critical path consists of the following:
+	fifo read operation ('x', ../src/w4a8_gemm.h:109) on port 's_lm_raw' (../src/w4a8_gemm.h:109) [29]  (1.825 ns)
+	'store' operation ('store_ln110', ../src/w4a8_gemm.h:110) of variable 'x', ../src/w4a8_gemm.h:109 on array 'rmsnorm_quant_stream_ap_int_const_stream_stream_ap_int_8_0_int_buf_5' [52]  (1.237 ns)
+
+ <State 3>: 3.420ns
+The critical path consists of the following:
+	'mul' operation ('mul_ln111', ../src/w4a8_gemm.h:111) [66]  (3.420 ns)
+
+ <State 4>: 1.482ns
+The critical path consists of the following:
+	'load' operation ('sq_sum_load', ../src/w4a8_gemm.h:111) on local variable 'sq_sum' [64]  (0.000 ns)
+	'add' operation ('sq_sum', ../src/w4a8_gemm.h:111) [67]  (1.055 ns)
+	'store' operation ('store_ln107', ../src/w4a8_gemm.h:107) of variable 'sq_sum', ../src/w4a8_gemm.h:111 on local variable 'sq_sum' [69]  (0.427 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

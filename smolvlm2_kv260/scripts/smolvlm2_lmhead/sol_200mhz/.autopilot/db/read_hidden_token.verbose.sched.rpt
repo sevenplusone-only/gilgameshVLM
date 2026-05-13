@@ -1,0 +1,131 @@
+
+
+================================================================
+== Vitis HLS Report for 'read_hidden_token'
+================================================================
+* Date:           Wed May 13 01:38:26 2026
+
+* Version:        2023.1 (Build 3854077 on May  4 2023)
+* Project:        smolvlm2_lmhead
+* Solution:       sol_200mhz
+* Product family: 
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  5.00 ns|  3.650 ns|     1.35 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+------+------+---------+
+    |  Latency (cycles) |  Latency (absolute) |   Interval  | Pipeline|
+    |   min   |   max   |    min   |    max   |  min |  max |   Type  |
+    +---------+---------+----------+----------+------+------+---------+
+    |     1037|     1037|  5.185 us|  5.185 us|  1037|  1037|       no|
+    +---------+---------+----------+----------+------+------+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 3
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 1.01>
+ST_1 : Operation 4 [1/1] (0.00ns)   --->   "%token_index_read = read i26 @_ssdm_op_Read.ap_auto.i26, i26 %token_index" [../src/lmhead_kernel.cpp:23]   --->   Operation 4 'read' 'token_index_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 5 [1/1] (0.00ns)   --->   "%act_in_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %act_in" [../src/lmhead_kernel.cpp:23]   --->   Operation 5 'read' 'act_in_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%empty = trunc i26 %token_index_read" [../src/lmhead_kernel.cpp:23]   --->   Operation 6 'trunc' 'empty' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%p_shl = bitconcatenate i32 @_ssdm_op_BitConcatenate.i32.i22.i10, i22 %empty, i10 0" [../src/lmhead_kernel.cpp:23]   --->   Operation 7 'bitconcatenate' 'p_shl' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%p_shl1 = bitconcatenate i32 @_ssdm_op_BitConcatenate.i32.i26.i6, i26 %token_index_read, i6 0" [../src/lmhead_kernel.cpp:23]   --->   Operation 8 'bitconcatenate' 'p_shl1' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 9 [1/1] (1.01ns)   --->   "%mul = sub i32 %p_shl, i32 %p_shl1" [../src/lmhead_kernel.cpp:23]   --->   Operation 9 'sub' 'mul' <Predicate = true> <Delay = 1.01> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.01> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+
+State 2 <SV = 1> <Delay = 1.01>
+ST_2 : Operation 10 [1/1] (0.00ns)   --->   "%empty_4179 = wait i32 @_ssdm_op_Wait"   --->   Operation 10 'wait' 'empty_4179' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 11 [2/2] (1.01ns)   --->   "%call_ln23 = call void @read_hidden_token_Pipeline_VITIS_LOOP_28_1, i32 %mul, i64 %act_in_read, i256 %gmem_ai, i32 %s_lm_raw" [../src/lmhead_kernel.cpp:23]   --->   Operation 11 'call' 'call_ln23' <Predicate = true> <Delay = 1.01> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 3 <SV = 2> <Delay = 0.00>
+ST_3 : Operation 12 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %s_lm_raw, void @empty_4077, i32 0, i32 0, void @empty_4057, i32 0, i32 0, void @empty_4057, void @empty_4057, void @empty_4057, i32 0, i32 0, i32 0, i32 0, void @empty_4057, void @empty_4057, i32 4294967295, i32 0"   --->   Operation 12 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 13 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i256 %gmem_ai, void @empty_4056, i32 0, i32 0, void @empty_4057, i32 64, i32 0, void @empty_4058, void @empty_4059, void @empty_4057, i32 16, i32 16, i32 16, i32 16, void @empty_4057, void @empty_4057, i32 4294967295, i32 0"   --->   Operation 13 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 14 [1/2] (0.00ns)   --->   "%call_ln23 = call void @read_hidden_token_Pipeline_VITIS_LOOP_28_1, i32 %mul, i64 %act_in_read, i256 %gmem_ai, i32 %s_lm_raw" [../src/lmhead_kernel.cpp:23]   --->   Operation 14 'call' 'call_ln23' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+ST_3 : Operation 15 [1/1] (0.00ns)   --->   "%ret_ln37 = ret" [../src/lmhead_kernel.cpp:37]   --->   Operation 15 'ret' 'ret_ln37' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 5.000ns, clock uncertainty: 1.350ns.
+
+ <State 1>: 1.016ns
+The critical path consists of the following:
+	wire read operation ('token_index_read', ../src/lmhead_kernel.cpp:23) on port 'token_index' (../src/lmhead_kernel.cpp:23) [7]  (0.000 ns)
+	'sub' operation ('mul', ../src/lmhead_kernel.cpp:23) [12]  (1.016 ns)
+
+ <State 2>: 1.016ns
+The critical path consists of the following:
+	'call' operation ('call_ln23', ../src/lmhead_kernel.cpp:23) to 'read_hidden_token_Pipeline_VITIS_LOOP_28_1' [14]  (1.016 ns)
+
+ <State 3>: 0.000ns
+The critical path consists of the following:
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A
